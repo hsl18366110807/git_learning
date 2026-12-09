@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<responses type="C-FIND">
+<data-set xfer="1.2.840.10008.1.2.1" name="Little Endian Explicit">
+<element tag="0008,0050" vr="SH" vm="1" len="14" name="AccessionNumber">ACC20261208010</element>
+<element tag="0008,0090" vr="PN" vm="1" len="12" name="ReferringPhysicianName">REFERRING^WU</element>
+<element tag="0010,0010" vr="PN" vm="1" len="6" name="PatientName">WU^ER</element>
+<element tag="0010,0020" vr="LO" vm="1" len="8" name="PatientID">PAT0010</element>
+<element tag="0010,0030" vr="DA" vm="1" len="8" name="PatientBirthDate">19801224</element>
+<element tag="0010,0040" vr="CS" vm="1" len="2" name="PatientSex">F</element>
+<element tag="0020,000d" vr="UI" vm="1" len="28" name="StudyInstanceUID">1.2.826.0.1.3680043.8.498.10</element>
+<element tag="0032,1060" vr="LO" vm="1" len="12" name="RequestedProcedureDescription">Mammography</element>
+<sequence tag="0040,0100" vr="SQ" card="1" len="64" name="ScheduledProcedureStepSequence">
+<item card="4" len="56">
+<element tag="0008,0060" vr="CS" vm="1" len="2" name="Modality">MG</element>
+<element tag="0040,0001" vr="AE" vm="1" len="8" name="ScheduledStationAETitle">MG_ROOM1</element>
+<element tag="0040,0002" vr="DA" vm="1" len="8" name="ScheduledProcedureStepStartDate">20261209</element>
+<element tag="0040,0009" vr="SH" vm="1" len="6" name="ScheduledProcedureStepID">SPS010</element>
+</item>
+</sequence>
+<element tag="0040,1001" vr="SH" vm="1" len="6" name="RequestedProcedureID">REQ010</element>
+</data-set>
+<data-set xfer="1.2.840.10008.1.2.1" name="Little Endian Explicit">
+<element tag="0008,0050" vr="SH" vm="1" len="14" name="AccessionNumber">ACC20261208009</element>
+<element tag="0008,0090" vr="PN" vm="1" len="14" name="ReferringPhysicianName">REFERRING^ZHOU</element>
+<element tag="0010,0010" vr="PN" vm="1" len="8" name="PatientName">ZHOU^YI</element>
+<element tag="0010,0020" vr="LO" vm="1" len="8" name="PatientID">PAT0009</element>
+<element tag="0010,0030" vr="DA" vm="1" len="8" name="PatientBirthDate">19701225</element>
+<element tag="0010,0040" vr="CS" vm="1" len="2" name="PatientSex">M</element>
+<element tag="0020,000d" vr="UI" vm="1" len="28" name="StudyInstanceUID">1.2.826.0.1.3680043.8.498.9</element>
+<element tag="0032,1060" vr="LO" vm="1" len="18" name="RequestedProcedureDescription">Chest CT Enhanced</element>
+<sequence tag="0040,0100" vr="SQ" card="1" len="64" name="ScheduledProcedureStepSequence">
+<item card="4" len="56">
+<element tag="0008,0060" vr="CS" vm="1" len="2" name="Modality">CT</element>
+<element tag="0040,0001" vr="AE" vm="1" len="8" name="ScheduledStationAETitle">CT_ROOM1</element>
+<element tag="0040,0002" vr="DA" vm="1" len="8" name="ScheduledProcedureStepStartDate">20261209</element>
+<element tag="0040,0009" vr="SH" vm="1" len="6" name="ScheduledProcedureStepID">SPS009</element>
+</item>
+</sequence>
+<element tag="0040,1001" vr="SH" vm="1" len="6" name="RequestedProcedureID">REQ009</element>
+</data-set>
+<data-set xfer="1.2.840.10008.1.2.1" name="Little Endian Explicit">
+<element tag="0008,0050" vr="SH" vm="1" len="14" name="AccessionNumber">ACC20261208008</element>
+<element tag="0008,0090" vr="PN" vm="1" len="16" name="ReferringPhysicianName">REFERRING^HUANG</element>
+<element tag="0010,0010" vr="PN" vm="1" len="10" name="PatientName">HUANG^SHI</element>
+<element tag="0010,0020" vr="LO" vm="1" len="8" name="PatientID">PAT0008</element>
+<element tag="0010,0030" vr="DA" vm="1" len="8" name="PatientBirthDate">19870917</element>
+<element tag="0010,0040" vr="CS" vm="1" len="2" name="PatientSex">F</element>
+<element tag="0020,000d" vr="UI" vm="1" len="28" name="StudyInstanceUID">1.2.826.0.1.3680043.8.498.8</element>
+<element tag="0032,1060" vr="LO" vm="1" len="16" name="RequestedProcedureDescription">Lumbar Spine MRI</element>
+<sequence tag="0040,0100" vr="SQ" card="1" len="64" name="ScheduledProcedureStepSequence">
+<item card="4" len="56">
+<element tag="0008,0060" vr="CS" vm="1" len="2" name="Modality">MR</element>
+<element tag="0040,0001" vr="AE" vm="1" len="8" name="ScheduledStationAETitle">MR_ROOM1</element>
+<element tag="0040,0002" vr="DA" vm="1" len="8" name="ScheduledProcedureStepStartDate">20261209</element>
+<element tag="0040,0009" vr="SH" vm="1" len="6" name="ScheduledProcedureStepID">SPS008</element>
+</item>
+</sequence>
+<element tag="0040,1001" vr="SH" vm="1" len="6" name="RequestedProcedureID">REQ008</element>
+</data-set>
+<data-set xfer="1.2.840.10008.1.2.1" name="Little Endian Explicit">
+<element tag="0008,0050" vr="SH" vm="1" len="14" name="AccessionNumber">ACC20261208007</element>
+<element tag="0008,0090" vr="PN" vm="1" len="14" name="ReferringPhysicianName">REFERRING^YANG</element>
+<element tag="0010,0010" vr="PN" vm="1" len="8" name="PatientName">YANG^JIU</element>
+<element tag="0010,0020" vr="LO" vm="1" len="8" name="PatientID">PAT0007</element>
+<element tag="0010,0030" vr="DA" vm="1" len="8" name="PatientBirthDate">19540308</element>
+<element tag="0010,0040" vr="CS" vm="1" len="2" name="PatientSex">M</element>
+<element tag="0020,000d" vr="UI" vm="1" len="28" name="StudyInstanceUID">1.2.826.0.1.3680043.8.498.7</element>
+<element tag="0032,1060" vr="LO" vm="1" len="8" name="RequestedProcedureDescription">Head CT</element>
+<sequence tag="0040,0100" vr="SQ" card="1" len="64" name="ScheduledProcedureStepSequence">
+<item card="4" len="56">
+<element tag="0008,0060" vr="CS" vm="1" len="2" name="Modality">CT</element>
+<element tag="0040,0001" vr="AE" vm="1" len="8" name="ScheduledStationAETitle">CT_ROOM1</element>
+<element tag="0040,0002" vr="DA" vm="1" len="8" name="ScheduledProcedureStepStartDate">20261209</element>
+<element tag="0040,0009" vr="SH" vm="1" len="6" name="ScheduledProcedureStepID">SPS007</element>
+</item>
+</sequence>
+<element tag="0040,1001" vr="SH" vm="1" len="6" name="RequestedProcedureID">REQ007</element>
+</data-set>
+<data-set xfer="1.2.840.10008.1.2.1" name="Little Endian Explicit">
+<element tag="0008,0050" vr="SH" vm="1" len="14" name="AccessionNumber">ACC20261208006</element>
+<element tag="0008,0090" vr="PN" vm="1" len="14" name="ReferringPhysicianName">REFERRING^LIU</element>
+<element tag="0010,0010" vr="PN" vm="1" len="6" name="PatientName">LIU^BA</element>
+<element tag="0010,0020" vr="LO" vm="1" len="8" name="PatientID">PAT0006</element>
+<element tag="0010,0030" vr="DA" vm="1" len="8" name="PatientBirthDate">19921230</element>
+<element tag="0010,0040" vr="CS" vm="1" len="2" name="PatientSex">F</element>
+<element tag="0020,000d" vr="UI" vm="1" len="28" name="StudyInstanceUID">1.2.826.0.1.3680043.8.498.6</element>
+<element tag="0032,1060" vr="LO" vm="1" len="8" name="RequestedProcedureDescription">Knee DX</element>
+<sequence tag="0040,0100" vr="SQ" card="1" len="64" name="ScheduledProcedureStepSequence">
+<item card="4" len="56">
+<element tag="0008,0060" vr="CS" vm="1" len="2" name="Modality">DX</element>
+<element tag="0040,0001" vr="AE" vm="1" len="8" name="ScheduledStationAETitle">DX_ROOM1</element>
+<element tag="0040,0002" vr="DA" vm="1" len="8" name="ScheduledProcedureStepStartDate">20261209</element>
+<element tag="0040,0009" vr="SH" vm="1" len="6" name="ScheduledProcedureStepID">SPS006</element>
+</item>
+</sequence>
+<element tag="0040,1001" vr="SH" vm="1" len="6" name="RequestedProcedureID">REQ006</element>
+</data-set>
+<data-set xfer="1.2.840.10008.1.2.1" name="Little Endian Explicit">
+<element tag="0008,0050" vr="SH" vm="1" len="14" name="AccessionNumber">ACC20261208005</element>
+<element tag="0008,0090" vr="PN" vm="1" len="14" name="ReferringPhysicianName">REFERRING^CHEN</element>
+<element tag="0010,0010" vr="PN" vm="1" len="8" name="PatientName">CHEN^QI</element>
+<element tag="0010,0020" vr="LO" vm="1" len="8" name="PatientID">PAT0005</element>
+<element tag="0010,0030" vr="DA" vm="1" len="8" name="PatientBirthDate">19650719</element>
+<element tag="0010,0040" vr="CS" vm="1" len="2" name="PatientSex">M</element>
+<element tag="0020,000d" vr="UI" vm="1" len="28" name="StudyInstanceUID">1.2.826.0.1.3680043.8.498.5</element>
+<element tag="0032,1060" vr="LO" vm="1" len="10" name="RequestedProcedureDescription">Abdomen US</element>
+<sequence tag="0040,0100" vr="SQ" card="1" len="64" name="ScheduledProcedureStepSequence">
+<item card="4" len="56">
+<element tag="0008,0060" vr="CS" vm="1" len="2" name="Modality">US</element>
+<element tag="0040,0001" vr="AE" vm="1" len="8" name="ScheduledStationAETitle">US_ROOM1</element>
+<element tag="0040,0002" vr="DA" vm="1" len="8" name="ScheduledProcedureStepStartDate">20261209</element>
+<element tag="0040,0009" vr="SH" vm="1" len="6" name="ScheduledProcedureStepID">SPS005</element>
+</item>
+</sequence>
+<element tag="0040,1001" vr="SH" vm="1" len="6" name="RequestedProcedureID">REQ005</element>
+</data-set>
+<data-set xfer="1.2.840.10008.1.2.1" name="Little Endian Explicit">
+<element tag="0008,0050" vr="SH" vm="1" len="14" name="AccessionNumber">ACC20261208004</element>
+<element tag="0008,0090" vr="PN" vm="1" len="14" name="ReferringPhysicianName">REFERRING^ZHAO</element>
+<element tag="0010,0010" vr="PN" vm="1" len="8" name="PatientName">ZHAO^LIU</element>
+<element tag="0010,0020" vr="LO" vm="1" len="8" name="PatientID">PAT0004</element>
+<element tag="0010,0030" vr="DA" vm="1" len="8" name="PatientBirthDate">20010322</element>
+<element tag="0010,0040" vr="CS" vm="1" len="2" name="PatientSex">F</element>
+<element tag="0020,000d" vr="UI" vm="1" len="28" name="StudyInstanceUID">1.2.826.0.1.3680043.8.498.4</element>
+<element tag="0032,1060" vr="LO" vm="1" len="8" name="RequestedProcedureDescription">Chest CR</element>
+<sequence tag="0040,0100" vr="SQ" card="1" len="64" name="ScheduledProcedureStepSequence">
+<item card="4" len="56">
+<element tag="0008,0060" vr="CS" vm="1" len="2" name="Modality">CR</element>
+<element tag="0040,0001" vr="AE" vm="1" len="8" name="ScheduledStationAETitle">CR_ROOM1</element>
+<element tag="0040,0002" vr="DA" vm="1" len="8" name="ScheduledProcedureStepStartDate">20261208</element>
+<element tag="0040,0009" vr="SH" vm="1" len="6" name="ScheduledProcedureStepID">SPS004</element>
+</item>
+</sequence>
+<element tag="0040,1001" vr="SH" vm="1" len="6" name="RequestedProcedureID">REQ004</element>
+</data-set>
+<data-set xfer="1.2.840.10008.1.2.1" name="Little Endian Explicit">
+<element tag="0008,0050" vr="SH" vm="1" len="14" name="AccessionNumber">ACC20261208003</element>
+<element tag="0008,0090" vr="PN" vm="1" len="14" name="ReferringPhysicianName">REFERRING^WANG</element>
+<element tag="0010,0010" vr="PN" vm="1" len="8" name="PatientName">WANG^WU</element>
+<element tag="0010,0020" vr="LO" vm="1" len="8" name="PatientID">PAT0003</element>
+<element tag="0010,0030" vr="DA" vm="1" len="8" name="PatientBirthDate">19781105</element>
+<element tag="0010,0040" vr="CS" vm="1" len="2" name="PatientSex">M</element>
+<element tag="0020,000d" vr="UI" vm="1" len="28" name="StudyInstanceUID">1.2.826.0.1.3680043.8.498.3</element>
+<element tag="0032,1060" vr="LO" vm="1" len="20" name="RequestedProcedureDescription">Abdomen CT Contrast</element>
+<sequence tag="0040,0100" vr="SQ" card="1" len="64" name="ScheduledProcedureStepSequence">
+<item card="4" len="56">
+<element tag="0008,0060" vr="CS" vm="1" len="2" name="Modality">CT</element>
+<element tag="0040,0001" vr="AE" vm="1" len="8" name="ScheduledStationAETitle">CT_ROOM1</element>
+<element tag="0040,0002" vr="DA" vm="1" len="8" name="ScheduledProcedureStepStartDate">20261208</element>
+<element tag="0040,0009" vr="SH" vm="1" len="6" name="ScheduledProcedureStepID">SPS003</element>
+</item>
+</sequence>
+<element tag="0040,1001" vr="SH" vm="1" len="6" name="RequestedProcedureID">REQ003</element>
+</data-set>
+<data-set xfer="1.2.840.10008.1.2.1" name="Little Endian Explicit">
+<element tag="0008,0050" vr="SH" vm="1" len="14" name="AccessionNumber">ACC20261208002</element>
+<element tag="0008,0090" vr="PN" vm="1" len="12" name="ReferringPhysicianName">REFERRING^LI</element>
+<element tag="0010,0010" vr="PN" vm="1" len="6" name="PatientName">LI^SI</element>
+<element tag="0010,0020" vr="LO" vm="1" len="8" name="PatientID">PAT0002</element>
+<element tag="0010,0030" vr="DA" vm="1" len="8" name="PatientBirthDate">19900120</element>
+<element tag="0010,0040" vr="CS" vm="1" len="2" name="PatientSex">F</element>
+<element tag="0020,000d" vr="UI" vm="1" len="28" name="StudyInstanceUID">1.2.826.0.1.3680043.8.498.2</element>
+<element tag="0032,1060" vr="LO" vm="1" len="10" name="RequestedProcedureDescription">Brain MRI</element>
+<sequence tag="0040,0100" vr="SQ" card="1" len="64" name="ScheduledProcedureStepSequence">
+<item card="4" len="56">
+<element tag="0008,0060" vr="CS" vm="1" len="2" name="Modality">MR</element>
+<element tag="0040,0001" vr="AE" vm="1" len="8" name="ScheduledStationAETitle">MR_ROOM1</element>
+<element tag="0040,0002" vr="DA" vm="1" len="8" name="ScheduledProcedureStepStartDate">20261208</element>
+<element tag="0040,0009" vr="SH" vm="1" len="6" name="ScheduledProcedureStepID">SPS002</element>
+</item>
+</sequence>
+<element tag="0040,1001" vr="SH" vm="1" len="6" name="RequestedProcedureID">REQ002</element>
+</data-set>
+<data-set xfer="1.2.840.10008.1.2.1" name="Little Endian Explicit">
+<element tag="0008,0050" vr="SH" vm="1" len="14" name="AccessionNumber">ACC20261208001</element>
+<element tag="0008,0090" vr="PN" vm="1" len="14" name="ReferringPhysicianName">REFERRING^DOC</element>
+<element tag="0010,0010" vr="PN" vm="1" len="10" name="PatientName">ZHANG^SAN</element>
+<element tag="0010,0020" vr="LO" vm="1" len="8" name="PatientID">PAT0001</element>
+<element tag="0010,0030" vr="DA" vm="1" len="8" name="PatientBirthDate">19850312</element>
+<element tag="0010,0040" vr="CS" vm="1" len="2" name="PatientSex">M</element>
+<element tag="0020,000d" vr="UI" vm="1" len="28" name="StudyInstanceUID">1.2.826.0.1.3680043.8.498.1</element>
+<element tag="0032,1060" vr="LO" vm="1" len="8" name="RequestedProcedureDescription">Chest CT</element>
+<sequence tag="0040,0100" vr="SQ" card="1" len="64" name="ScheduledProcedureStepSequence">
+<item card="4" len="56">
+<element tag="0008,0060" vr="CS" vm="1" len="2" name="Modality">CT</element>
+<element tag="0040,0001" vr="AE" vm="1" len="8" name="ScheduledStationAETitle">CT_ROOM1</element>
+<element tag="0040,0002" vr="DA" vm="1" len="8" name="ScheduledProcedureStepStartDate">20261208</element>
+<element tag="0040,0009" vr="SH" vm="1" len="6" name="ScheduledProcedureStepID">SPS001</element>
+</item>
+</sequence>
+<element tag="0040,1001" vr="SH" vm="1" len="6" name="RequestedProcedureID">REQ001</element>
+</data-set>
+</responses>
