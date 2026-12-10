@@ -1,0 +1,193 @@
+﻿DataProvider 接入 platform::dicom 服务类 —— 改动点清单
+================================================================
+适用前提：工程里已删除旧的 dcmtk_client.h/.cpp（DcmtkClient 门面），
+已加入 platform_dicom 的 8 个头 + 6 个源文件，并且工程已包含 jsoncpp、pugixml。
+
+核心变化一句话：
+  DataProvider 不再持有"客户端对象"，改为持有一个 platform::dicom::ClientConfig
+  配置结构；每个 Dicom* 方法用这个配置临时构造 Echo / Find / Store / Mpps 来调用。
+  对外签名、bool + Json::Value* 出参风格、JSON 字段全部不变。
+
+
+================================================================
+【A. DataProvider.h】
+================================================================
+
+A1. 头文件包含
+----------------
+找到：#include "dcmtk_client.h"
+替换为：
+----------------------------------------
+#include "dicom_types.h"  // ClientConfig、FindQuery、WorklistQuery、MPPS 请求
+----------------------------------------
+说明：dicom_types.h 里已经有全部数据类型和查询类声明；服务类头文件
+（dicom_echo.h 等）只在 .cpp 里包含，不用出现在 DataProvider.h。
+
+A2. 成员变量
+----------------
+找到：dcmtk_adapter::DcmtkClient dicom_;
+替换为：
+----------------------------------------
+platform::dicom::ClientConfig dicom_config_;
+----------------------------------------
+
+A3. 方法声明
+----------------
+把 DICOM 相关声明里所有 dcmtk_adapter:: 前缀改成 platform::dicom::，
+其余签名不变。改完后应当形如（按你工程实际参数名对照）：
+----------------------------------------
+  void InitDicom(const std::string& host, int port,
+                 const std::string& local_aet, const std::string& peer_aet,
+                 int timeout_seconds, const std::string& dcmtk_bin_dir);
+  void InitDicomWorklist(const std::string& host, int port,
+                         const std::string& local_aet,
+                         const std::string& peer_aet);
+  void InitDicomMpps(const std::string& host, int port,
+                     const std::string& local_aet,
+                     const std::string& peer_aet);
+
+  bool DicomTest(Json::Value* result);
+  bool DicomFindStudies(const std::string& patient_id, Json::Value* result);
+  bool DicomFind(const platform::dicom::FindQuery& query, Json::Value* result);
+  bool DicomStore(const std::vector<std::string>& paths, Json::Value* result);
+  bool DicomWorklistFind(const platform::dicom::WorklistQuery& query,
+                         Json::Value* result);
+  bool DicomMppsStart(const platform::dicom::MppsStartRequest& request,
+                      Json::Value* result);
+  bool DicomMppsFinish(const platform::dicom::MppsFinishRequest& request,
+                       Json::Value* result);
+----------------------------------------
+注意：FindQuery / WorklistQuery / MppsStartRequest / MppsFinishRequest
+这些"查询/请求类"现在都在 platform::dicom 命名空间（dicom_types.h），
+不在服务类头文件里。
+
+
+================================================================
+【B. DataProvider.cpp】
+================================================================
+
+B1. 在文件顶部包含块里增加（dicom_types.h 已由 .h 包含过，可不再重复）：
+----------------------------------------
+#include "dicom_echo.h"
+#include "dicom_find.h"
+#include "dicom_store.h"
+#include "dicom_mpps.h"
+----------------------------------------
+
+B2. 三个 Init 方法：方法体整体替换
+----------------
+（原来是构造/重置 DcmtkClient 或调 setter；现在只往配置字段里填值。
+  传空串 / 0 的字段由适配器按回退链处理：worklist -> PACS，mpps -> worklist -> PACS。）
+
+----------------------------------------
+void DataProvider::InitDicom(const std::string& host, int port,
+                             const std::string& local_aet,
+                             const std::string& peer_aet,
+                             int timeout_seconds,
+                             const std::string& dcmtk_bin_dir) {
+  dicom_config_.host = host;
+  dicom_config_.port = port;
+  dicom_config_.local_aet = local_aet;
+  dicom_config_.peer_aet = peer_aet;
+  dicom_config_.timeout_seconds = timeout_seconds;
+  dicom_config_.dcmtk_bin_dir = dcmtk_bin_dir;
+}
+
+void DataProvider::InitDicomWorklist(const std::string& host, int port,
+                                     const std::string& local_aet,
+                                     const std::string& peer_aet) {
+  dicom_config_.worklist_host = host;
+  dicom_config_.worklist_port = port;
+  dicom_config_.worklist_local_aet = local_aet;
+  dicom_config_.worklist_peer_aet = peer_aet;
+}
+
+void DataProvider::InitDicomMpps(const std::string& host, int port,
+                                 const std::string& local_aet,
+                                 const std::string& peer_aet) {
+  dicom_config_.mpps_host = host;
+  dicom_config_.mpps_port = port;
+  dicom_config_.mpps_local_aet = local_aet;
+  dicom_config_.mpps_peer_aet = peer_aet;
+}
+----------------------------------------
+
+B3. 七个业务方法：方法体整体替换
+----------------
+（ParseResult 是你工程里已有的辅助函数，保留不动。）
+
+----------------------------------------
+bool DataProvider::DicomTest(Json::Value* result) {
+  return ParseResult(platform::dicom::Echo(dicom_config_).Test(), result);
+}
+
+bool DataProvider::DicomFindStudies(const std::string& patient_id,
+                                    Json::Value* result) {
+  platform::dicom::StudyFindQuery query;
+  query.SetPatientId(patient_id);
+  return ParseResult(platform::dicom::Find(dicom_config_).Query(query),
+                     result);
+}
+
+bool DataProvider::DicomFind(const platform::dicom::FindQuery& query,
+                             Json::Value* result) {
+  return ParseResult(platform::dicom::Find(dicom_config_).Query(query),
+                     result);
+}
+
+bool DataProvider::DicomStore(const std::vector<std::string>& paths,
+                              Json::Value* result) {
+  return ParseResult(platform::dicom::Store(dicom_config_).Send(paths),
+                     result);
+}
+
+bool DataProvider::DicomWorklistFind(
+    const platform::dicom::WorklistQuery& query, Json::Value* result) {
+  return ParseResult(platform::dicom::Find(dicom_config_).Worklist(query),
+                     result);
+}
+
+bool DataProvider::DicomMppsStart(
+    const platform::dicom::MppsStartRequest& request, Json::Value* result) {
+  return ParseResult(platform::dicom::Mpps(dicom_config_).Start(request),
+                     result);
+}
+
+bool DataProvider::DicomMppsFinish(
+    const platform::dicom::MppsFinishRequest& request, Json::Value* result) {
+  return ParseResult(platform::dicom::Mpps(dicom_config_).Finish(request),
+                     result);
+}
+----------------------------------------
+备注：
+- DicomFindStudies：如果你原来的筛选逻辑不是"Study 级 + PatientID"，
+  保持你原来的查询构造方式，只把最后一行换成
+  platform::dicom::Find(dicom_config_).Query(query) 即可。
+- DicomStore：适配器同时提供 Send(const std::string& 单文件) 重载，
+  若你的 DicomStore 是单路径参数直接用字符串版本。
+- 若其他业务代码直接用过 dcmtk_adapter::DcmtkClient 的地方（不带 Dicom 前缀的
+  直调），也一并改成上面的服务类调用方式。
+
+
+================================================================
+【C. Visual Studio 工程】
+================================================================
+1. 移除 dcmtk_client.h / dcmtk_client.cpp（若还在工程里）。
+2. 加入 platform_dicom 的 6 个 .cpp 编译项：
+   dicom_utils.cpp / dicom_depends_exe.cpp / dicom_echo.cpp /
+   dicom_find.cpp / dicom_store.cpp / dicom_mpps.cpp
+3. 确认 6 个 cpp 能引用到 jsoncpp（<json/json.h>）和 pugixml（<pugixml.hpp>）
+   的 include 路径（DataProvider 已在用它们，一般工程全局已配）。
+4. 全量重建（Rebuild）。本次改了 DataProvider.h 的成员类型，
+   新旧 .obj 混用会崩，不能只增量编译。
+
+
+================================================================
+【D. 行为不变的部分（回归对照）】
+================================================================
+- 所有 Dicom* 返回的 JSON 字段与以前完全相同（success/message/results/
+  output/latency_ms/mpps_uid 等），qml/页面侧解析代码不用动。
+- 端点回退链不变：worklist 留空 -> PACS；mpps 留空 -> worklist -> PACS。
+- 超时：ClientConfig::timeout_seconds 同以前一致（另加 5 秒杀进程宽限）。
+- DCMTK exe 目录：dcmtk_bin_dir 留空自动探测（先环境变量
+  DCMTK_BIN_DIR，再 DCMTK 默认编译目录）。
